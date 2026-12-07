@@ -131,6 +131,21 @@ footer {
   font-size: 13px;
 }
 footer a { color: #ffc3df; }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 20;
+  background: var(--dark);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+.skip-link:focus { top: 12px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #6b1742;
+  outline-offset: 3px;
+}
 .whatsapp {
   position: fixed;
   right: 18px;
@@ -145,23 +160,35 @@ footer a { color: #ffc3df; }
   z-index: 10;
 }
 @media(max-width:600px) {
-  header { justify-content: center; gap: 12px; }
-  nav { justify-content: center; gap: 12px; }
-  nav a { font-size: 12px; }
-  .hero { padding: 55px 6%; }
-  section { padding: 45px 6%; }
+  header { justify-content: center; gap: 12px; padding: 14px 4%; }
+  nav { width: 100%; justify-content: center; gap: 8px 14px; }
+  nav a { font-size: 13px; padding: 5px 0; }
+  .hero { padding: 48px 6%; }
+  .hero p { font-size: 16px; }
+  section { padding: 40px 5%; }
+  .section-title h2, .cta h2 { font-size: 25px; }
+  .card { padding: 19px; }
+  .btn { min-height: 44px; padding: 12px 18px; }
+  .whatsapp { right: 12px; bottom: 12px; padding: 12px 15px; }
+  #academy table { min-width: 560px; }
+  #academy th, #academy td { font-size: 13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header>
   <div class="brand">
     GOTOP
     <small>MATHEMATICS CLINIC</small>
   </div>
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#programmes">Programmes</a>
@@ -170,7 +197,7 @@ footer a { color: #ffc3df; }
   </nav>
 </header>
 
-<main>
+<main id="main-content">
 <section class="hero" id="home">
   <div class="eyebrow">GO TOP WITH US!</div>
   <h1>Building Confidence Through <span>Mathematics</span></h1>
@@ -301,8 +328,13 @@ footer a { color: #ffc3df; }
       <li>Admissions confirms the suitable class, available place and subscription.</li>
       <li>After enrolment, the parent receives class access and learning information.</li>
     </ol>
-    <div style="text-align:center;margin-top:20px">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf0RE_0K3z_fJ1cDGts8RbvAsFrrIi3NIFgMDoFkjcugrfKlA/viewform" target="_blank" rel="noopener">REGISTER FOR 2027</a>
+    <div class="card" style="margin-top:22px">
+      <h3 style="margin-top:0">Before You Register</h3>
+      <p>Complete the form using accurate parent or guardian contact details and the learner’s current school year. Submitting the form is an application, not confirmation of a place. Our admissions team will contact you to confirm class suitability, availability and the next steps.</p>
+      <p style="font-size:13px">Please provide only the learner information needed for the admissions enquiry. GOTOP uses the details supplied to review the application and communicate with the parent or guardian about enrolment.</p>
+      <div style="text-align:center;margin-top:18px">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf0RE_0K3z_fJ1cDGts8RbvAsFrrIi3NIFgMDoFkjcugrfKlA/viewform" target="_blank" rel="noopener">REGISTER FOR 2027</a>
+      </div>
     </div>
   </section>
 
